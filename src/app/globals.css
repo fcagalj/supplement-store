@@ -141,3 +141,51 @@ body {
   background-color: var(--primary-foreground);
   border-color: transparent;
 }
+
+/* Enhance Slider visibility */
+[data-slot='slider'] {
+  /* Ensure enough space for thumbs */
+  padding: 8px 0;
+  margin: 4px 0;
+}
+
+[data-slot='slider-track'] {
+  /* Track background - visible gray */
+  background-color: var(--muted) !important;
+  border: 1px solid var(--border);
+  height: 6px !important; /* Make it slightly thicker */
+}
+
+[data-slot='slider-range'] {
+  /* Range (filled portion) - primary color */
+  background-color: var(--primary) !important;
+}
+
+[data-slot='slider-thumb'] {
+  /* Thumb styling for better visibility */
+  background-color: white !important;
+  border: 2px solid var(--primary) !important;
+  width: 18px !important;
+  height: 18px !important;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+[data-slot='slider-thumb']:hover {
+  /* Hover state */
+  box-shadow: 0 0 0 4px var(--ring) !important;
+}
+
+/* Dark mode Slider enhancements */
+.dark [data-slot='slider-track'] {
+  background-color: var(--muted) !important;
+  border-color: var(--border);
+}
+
+.dark [data-slot='slider-range'] {
+  background-color: var(--primary) !important;
+}
+
+.dark [data-slot='slider-thumb'] {
+  background-color: var(--background) !important;
+  border-color: var(--primary) !important;
+}
