@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { siteConfig } from '@/config/site';
 import { SiteHeader } from '@/components/layout/site-header';
 import { SiteFooter } from '@/components/layout/site-footer';
+import './globals.css';
 
 export const metadata: Metadata = {
   title: {
