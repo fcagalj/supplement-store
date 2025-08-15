@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import Link from 'next/link';
 import { Container } from '@/components/layout/container';
 import { useOrdersStore } from '@/stores/orders';
@@ -11,17 +12,18 @@ import { Separator } from '@/components/ui/separator';
 import { formatCurrency } from '@/lib/format';
 import { Button } from '@/components/ui/button';
 
-type Props = { params: { orderId: string } };
+type Props = { params: Promise<{ orderId: string }> };
 
 export default function OrderDetailsPage({ params }: Props) {
-  const order = useOrdersStore((s) => s.findById(params.orderId));
+  const resolvedParams = React.use(params);
+  const order = useOrdersStore((s) => s.findById(resolvedParams.orderId));
 
   if (!order) {
     return (
       <Container className="py-10 space-y-4">
         <h1 className="text-2xl font-bold tracking-tight">Order not found</h1>
         <p className="text-sm text-muted-foreground">
-          We couldn&apos;t locate order <span className="font-mono">{params.orderId}</span>.
+          We couldn&apos;t locate order <span className="font-mono">{resolvedParams.orderId}</span>.
         </p>
         <Button asChild variant="link">
           <Link href="/provider/orders">← Back to Orders</Link>

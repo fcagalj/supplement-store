@@ -8,12 +8,13 @@ import { Separator } from '@/components/ui/separator';
 import { formatCurrency } from '@/lib/format';
 import { AddToCartButton } from '@/components/storefront/add-to-cart';
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
 export const metadata = { title: 'Product' };
 
-export default function ProductDetailsPage({ params }: Props) {
-  const product = products.find((p) => p.slug === params.slug);
+export default async function ProductDetailsPage({ params }: Props) {
+  const { slug } = await params;
+  const product = products.find((p) => p.slug === slug);
   if (!product) return notFound();
 
   const related = products
