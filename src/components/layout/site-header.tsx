@@ -5,6 +5,7 @@ import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { Container } from './container';
 import { MainNav } from './main-nav';
 import { MobileNav } from './mobile-nav';
+import { CartNavButton } from '@/components/storefront/cart-nav';
 
 export function SiteHeader() {
   return (
@@ -17,7 +18,8 @@ export function SiteHeader() {
           </Link>
           <MainNav />
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
+          <CartNavButton />
           <ThemeToggle />
         </div>
       </Container>
