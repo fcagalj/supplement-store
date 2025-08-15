@@ -4,13 +4,7 @@ import Link from 'next/link';
 import { Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/products', label: 'All Products' },
-  { href: '/cart', label: 'Cart' },
-  { href: '/provider/orders', label: 'Provider Portal' },
-];
+import { links } from './main-nav';
 
 export function MobileNav() {
   return (

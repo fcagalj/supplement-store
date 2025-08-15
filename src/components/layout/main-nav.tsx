@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
-const links = [
+export const links = [
   { href: '/', label: 'Home' },
   { href: '/products', label: 'All Products' },
   { href: '/cart', label: 'Cart' },
