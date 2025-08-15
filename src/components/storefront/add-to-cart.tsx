@@ -38,7 +38,7 @@ export function AddToCartButton({
         <Button variant="secondary" disabled>
           In cart
         </Button>
-        <Button variant="ghost" onClick={onRemove}>
+        <Button variant="outline" onClick={onRemove}>
           Remove
         </Button>
       </div>

@@ -189,3 +189,9 @@ body {
   background-color: var(--background) !important;
   border-color: var(--primary) !important;
 }
+
+/* Button visibility enhancements */
+[data-slot='button'] {
+  /* Ensure buttons have minimum contrast */
+  min-height: 36px;
+}
