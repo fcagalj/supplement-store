@@ -3,6 +3,8 @@ import { ThemeProvider } from '@/components/providers/theme-provider';
 import { inter } from './fonts';
 import { Toaster } from '@/components/ui/toaster';
 import { siteConfig } from '@/config/site';
+import { SiteHeader } from '@/components/layout/site-header';
+import { SiteFooter } from '@/components/layout/site-footer';
 
 export const metadata: Metadata = {
   title: {
@@ -26,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased min-h-screen`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          {children}
+          <SiteHeader />
+          <main className="min-h-[60vh]">{children}</main>
+          <SiteFooter />
           <Toaster />
         </ThemeProvider>
       </body>
