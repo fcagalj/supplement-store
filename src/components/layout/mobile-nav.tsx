@@ -15,11 +15,11 @@ export function MobileNav() {
           <span className="sr-only">Open menu</span>
         </Button>
       </SheetTrigger>
-      <SheetContent side="left">
+      <SheetContent side="left" className="bg-background border-border p-6">
         <SheetHeader>
           <SheetTitle>SuppleMint</SheetTitle>
         </SheetHeader>
-        <div className="mt-4 grid gap-2">
+        <div className="mt-6 grid gap-2">
           {links.map((l) => (
             <Button key={l.href} variant="ghost" asChild className="justify-start">
               <Link href={l.href}>{l.label}</Link>
